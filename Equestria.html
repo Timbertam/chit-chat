@@ -10,19 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Emilys+Candy&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="Equestria.css">
 </head>
-  <script src="HoveringPicsAhuhuhuy.js" type="text/javascript"></script>
-  <!-- IMPORTANT! AUTOPAUSER ;D -->
-  <script>
-  document.addEventListener('play', function (event) {
-    const allAudios = document.querySelectorAll('audio');
-    
-    allAudios.forEach(function (audio) {
-      if (audio !== event.target) {
-        audio.pause();
-      }
-    });
-  }, true);
-</script>
+<body>
+<script src="nav.js"></script>
+<script src="autohide.js"></script>
+<script src="autopauser.js"></script>
 <table>
   <!-- START OF THIS TABLE -->
   <tr>
@@ -31,156 +22,12 @@
     <th>Audio Track</th>
     <th>Origin</th>
   </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>applejack</td>
-    <td>
-      <button
-        onmouseover="showImage(this,'Textures/Assets/nobg.gif')"
-        onmouseout="hideImage(this)"
-        data-text="applejack"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        N/A
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_APPLES.mp3" type="audio/ogg">
-</audio></td>
-    <td>BFE - Applejack</td>
-  </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>luna</td>
-    <td>
-      <button
-        id="imageLarge"
-        onmouseover="showImage(this,'Textures/Skies/SKY6325.png')"
-        onmouseout="hideImage(this)"
-        data-text="luna"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [D]
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_LUNAPP.mp3" type="audio/ogg">
-</audio></td>
-    <td>Luna's Theme</td>
-  </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>everfree</td>
-    <td>
-      <button
-        id="imageLarge"
-        onmouseover="showImage(this,'Textures/Skies/SKY6322.png')"
-        onmouseout="hideImage(this)"
-        data-text="everfree"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [D]
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_EVERFR.mp3" type="audio/ogg">
-</audio></td>
-    <td>Everfree Forest</td>
-  </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>acres</td>
-    <td>
-      <button
-        id="imageLarge"
-        onmouseover="showImage(this,'Textures/Skies/SKY6251.png')"
-        onmouseout="hideImage(this)"
-        data-text="acres"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [D]
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_ACRES.mp3" type="audio/ogg">
-</audio></td>
-    <td>Sweet Apple Acres</td>
-  </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>NIGHT</td>
-    <td>
-      <button
-        id="imageLarge"
-        onmouseover="showImage(this,'Textures/Skies/SKY6270.png')"
-        onmouseout="hideImage(this)"
-        data-text="NIGHT"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [D]
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_BFENIG.mp3" type="audio/ogg">
-</audio></td>
-    <td>Geothermal - Cave Story</td>
-  </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>dreamy</td>
-    <td>
-      <button
-        id="imageLarge"
-        onmouseover="showImage(this,'Textures/Assets/black.png')"
-        onmouseout="hideImage(this)"
-        data-text="dreamy"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [D]
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_DREAMY.mp3" type="audio/ogg">
-</audio></td>
-    <td>Dreamy Rainbow - Dreamy</td>
-  </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>distortion</td>
-    <td>
-      <button
-        id="imageLarge"
-        onmouseover="showImage(this,'Textures/Skies/SKY6348.png')"
-        onmouseout="hideImage(this)"
-        data-text="distortion"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [N/A]
-      </button></td>
-    <td>WHEREISTHEDAMNMP3.MP3</td>
-    <td>I STILL OWE YOU THIS ONE! 🫂</td>
-  </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>calm</td>
-    <td>
-      <button
-        id="imageLarge"
-        onmouseover="showImage(this,'Textures/Skies/SKY6315.png')"
-        onmouseout="hideImage(this)"
-        data-text="calm"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [D]
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_CALM.mp3" type="audio/ogg">
-</audio></td>
-    <td>Dreamy Rainbow - Calm</td>
-  </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>dismay</td>
-    <td>
-      <button
-        id="imageLarge"
-        onmouseover="showImage(this,'Textures/Assets/black.png')"
-        onmouseout="hideImage(this)"
-        data-text="dismay"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [D]
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_DISMAY.mp3" type="audio/ogg">
-</audio></td>
-    <td>Dreamy Rainbow - Dismay</td>
-  </tr>
+  <tbody data-tag="Equestria" data-sfx="SFX/mlp.mp3"></tbody>
+  <script src="HoveringPicsAhuhuhuy.js" type="text/javascript"></script>
+</table>
+<script src="commands.js"></script>
+<script src="render.js"></script>
+<script src="search.js"></script>
 </table>
 </body>
 </html>

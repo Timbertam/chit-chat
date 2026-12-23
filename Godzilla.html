@@ -10,19 +10,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Tiny5&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="Godzilla.css">
 </head>
-  <script src="HoveringPicsAhuhuhuy.js" type="text/javascript"></script>
-  <!-- IMPORTANT! AUTOPAUSER ;D -->
-  <script>
-  document.addEventListener('play', function (event) {
-    const allAudios = document.querySelectorAll('audio');
-    
-    allAudios.forEach(function (audio) {
-      if (audio !== event.target) {
-        audio.pause();
-      }
-    });
-  }, true);
-</script>
+<body>
+<script src="nav.js"></script>
+<script src="autohide.js"></script>
+<script src="autopauser.js"></script>
 <table>
   <!-- START OF THIS TABLE -->
   <tr>
@@ -31,72 +22,11 @@
     <th>Audio Track</th>
     <th>Origin</th>
   </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>heat</td>
-    <td>
-      <button
-        id="imageLarge"
-        onmouseover="showImage(this,'Textures/Skies/SKY6406.png')"
-        onmouseout="hideImage(this)"
-        data-text="heat"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [D]
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_HEAT.mp3" type="audio/ogg">
-</audio></td>
-    <td>Exultia Ambient (Hell)</td>
-  </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>toxic</td>
-    <td>
-      <button
-        id="imageLarge"
-        onmouseover="showImage(this,'Textures/Skies/SKY6421.png')"
-        onmouseout="hideImage(this)"
-        data-text="toxic"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [D]
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_TOXINAS.mp3" type="audio/ogg">
-</audio></td>
-    <td>NES Godzilla: Toxic</td>
-  </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>moon</td>
-    <td>
-      <button
-        onmouseover="showImage(this,'Textures/Skies/SKY6423.png')"
-        onmouseout="hideImage(this)"
-        data-text="moon"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [D]
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_BLUEMOU.mp3" type="audio/ogg">
-</audio></td>
-    <td>NES Godzilla: Moon</td>
-  </tr>
-  <!-- START OF THIS CHIT-CHAT ENTRY -->
-  <tr>
-    <td>dementia</td>
-    <td>
-      <button
-        onmouseover="showImage(this,'Textures/Skies/SKY6467.png')"
-        onmouseout="hideImage(this)"
-        data-text="dementia"
-        onclick="navigator.clipboard.writeText(this.dataset.text); new Audio('SFX/sfx_dssele.ogg').play(); let old=this.innerText; this.innerText='COPIED! ;D'; setTimeout(() => this.innerText=old, 1000)">
-        [D]
-      </button></td>
-    <td><audio controls>
-  <source src="Music/O_GREMOU.mp3" type="audio/ogg">
-</audio></td>
-    <td>NES Godzilla: Green Mountains</td>
-  </tr>
+  <tbody data-tag="Godzilla" data-sfx="SFX/sfx_dssele.ogg"></tbody>
+  <script src="HoveringPicsAhuhuhuy.js" type="text/javascript"></script>
 </table>
+<script src="commands.js"></script>
+<script src="render.js"></script>
+<script src="search.js"></script>
 </body>
 </html>

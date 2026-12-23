@@ -129,7 +129,7 @@ addHook("PlayerMsg", function(player, msgtype, target, msg)
 if (msg == "!waterfall")//Sonic CD-Mario Lookin' Waterfalls
 S_StartSound(mo, sfx_dslisa)
 P_SetSkyboxMobj(mo)
-P_SetupLevelSky(8017)
+P_SetupLevelSky(8181)
 end
 end)
 

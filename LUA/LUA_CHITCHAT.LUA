@@ -399,8 +399,8 @@ end
 end)
 
 addHook("PlayerMsg", function(player, msgtype, target, msg)
-if (msg == "forest")
-print("Variant: FOREST")
+if (msg == "MEADOWS")
+print("Variant: meadows")
 S_StartSound(mo, sfx_dsitem)
 P_SetSkyboxMobj(mo)
 P_SetupLevelSky(6450)
@@ -411,7 +411,7 @@ end
 end)
 
 addHook("PlayerMsg", function(player, msgtype, target, msg)
-if (msg == "FOREST")
+if (msg == "forest")
 S_StartSound(mo, sfx_dsitem)
 P_SetSkyboxMobj(mo)
 P_SetupLevelSky(6449)

@@ -82,3 +82,16 @@ P_SwitchWeather(4)
 P_FadeLight(65535, 130, 1)
 end
 end)
+
+addHook("PlayerMsg", function(player, msgtype, target, msg)
+if (msg == "distortion")
+P_FlashPal(player, PAL_WHITE, 8)
+S_StartSound(mo, sfx_dsblip)
+P_SetSkyboxMobj(mo)
+P_DoPlayerPain(player, mo)
+P_SetupLevelSky(6295)
+COM_BufAddText(mo,"tunes DRDIST")
+P_SwitchWeather(4)
+P_FadeLight(65535, 125, 1)
+end
+end)

@@ -418,7 +418,7 @@ if (msg == "vision")
 S_StartSound(mo, sfx_dssele)
 P_SetSkyboxMobj(mo)
 P_SetupLevelSky(8874)
-COM_BufAddText(mo,"tunes YNDREM")
+COM_BufAddText(mo,"tunes YNDRRM")
 P_SwitchWeather(4)
 P_FadeLight(65535, 200, 2)
 end

@@ -142,3 +142,21 @@ if (msg == "bells")
 COM_BufAddText(mo,"tunes PBELLS")
 end
 end)
+
+addHook("PlayerMsg", function(player, msgtype, target, msg)
+if (msg == "refuse")
+COM_BufAddText(mo,"tunes NOWONT")
+end
+end)
+
+addHook("PlayerMsg", function(player, msgtype, target, msg)
+if (msg == "migraine")
+COM_BufAddText(mo,"tunes ORBITR")
+end
+end)
+
+addHook("PlayerMsg", function(player, msgtype, target, msg)
+if (msg == "surgery")
+P_PlayJingleMusic(p, "EAREED", nil, false, JT_OTHER)
+end
+end)

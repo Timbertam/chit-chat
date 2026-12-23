@@ -1,6 +1,7 @@
 body{
     background-image: url(Textures/Skies/SKY6325.png);
     background-size: cover;
+    margin: 0px;
 }
 
 table {
@@ -52,3 +53,31 @@ button{
     color: rgb(255, 255, 255);
 }
 
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  /* background-image: url(Textures/Skies/SKY6384.png); */
+  transition: transform 0.3s ease;
+}
+#topbar.tucked { transform: translateY(-100%); }
+*#topbar a { font-size: 3rem; line-height: 1; }
+/*#topbar img { display: block; height: 1.2rem; }  /* only if your icon is an image */
+#search {flex: 1; margin: 0;}
+
+input {
+    display: grid;
+    width: 80%;
+    place-items: center;  
+    margin: 20px auto;
+    border: 2px solid #ddd;
+    font-family: 'Jersey 15';
+    font-size: 36px;
+    background-color: rgb(255, 196, 0);
+    color: white;
+    padding: 10px;
+}
