@@ -5,6 +5,7 @@ body{
     background-image: url(Textures/Assets/360px-Skies_SKY302.png);
     background-size: cover;
     margin: 0px;
+    font-family: 'Cabin Sketch';
 }
 
 table {

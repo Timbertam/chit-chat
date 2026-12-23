@@ -2,6 +2,7 @@ body {
     background-image: url(Textures/Skies/SKY6232.png);
     background-size: cover;
     margin: 0px;
+    font-family: 'Tiny5';
 }
 
 table {

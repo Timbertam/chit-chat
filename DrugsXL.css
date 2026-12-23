@@ -2,6 +2,7 @@ body {
     background-image: url(Textures/Assets/fdashd.gif);
     background-repeat: repeat;
     margin: 0px;
+    font-family: 'Jersey 15';
 }
 
 table {
