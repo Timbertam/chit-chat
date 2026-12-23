@@ -1,8 +1,10 @@
-// Live search for pages built by render.js.
-// Needs <input id="search"> on the page, and must load after commands.js and render.js.
+// Live, ranked search for pages built by render.js.
+// Needs <input id="search"> on the page (nav.js adds it); load after commands.js and render.js.
 const searchBox = document.getElementById("search");
+
+// Random placeholder lines: keep your own list here
 const PLACEHOLDERS = [
-"So, which one is it going to be my amazing amazing perfect brother? ;)",
+  "So, which one is it going to be my amazing amazing perfect brother? ;)",
 "Broadcast says ``cloudy with a chance of chit-chat``",
 "Exactly as Aether intended!",
 "Brought to you by the timber god (he still has no name lmao)",
@@ -139,16 +141,91 @@ const PLACEHOLDERS = [
 ];
 searchBox.placeholder = PLACEHOLDERS[Math.floor(Math.random() * PLACEHOLDERS.length)];
 
-// Built once: the row's visible text (name, variant buttons, description) + tags + hidden keywords
-const index = [...document.querySelectorAll("tbody[data-tag] tr")].map(row => {
-  const entry = COMMANDS.find(c => c.cmd === row.dataset.cmd);
-  const extra = entry ? [entry.tags.join(" "), entry.keywords] : [];
-  return { row, text: [row.textContent, ...extra].join(" ").toLowerCase() };
+// ---- ranked search: everything below replaces your old search code ----
+
+const DELAY_MS = 150;  // wait for a pause in typing before searching
+const SHOW_TOP = 25;   // only the best matches get re-sorted; the rest keep their normal order
+
+// How much a match is worth, best first. Change these numbers to change the priority.
+const WEIGHTS = {
+  nameExact: 100,  // you typed the command itself
+  nameStart: 80,   // the command starts with what you typed
+  nameHas: 60,     // the command contains it
+  desc: 40,        // the description
+  keyword: 30,     // hidden keywords and variant buttons
+  tag: 10,         // the category
+};
+
+const lower = text => String(text || "").toLowerCase();
+const entries = new Map(COMMANDS.map(c => [String(c.cmd), c]));
+
+// Built once: what each row can be searched by, plus its original position
+const index = [...document.querySelectorAll("tbody[data-tag] tr")].map((row, order) => {
+  const entry = entries.get(row.dataset.cmd) || {};
+  return {
+    row, order, parent: row.parentNode, shown: true,
+    names: lower(row.dataset.cmd).split(" "),
+    desc: lower(entry.desc),
+    keywords: lower([entry.keywords, ...Object.keys(entry.variants || {})].join(" ")),
+    tags: lower((entry.tags || []).join(" ")),
+  };
 });
 
-searchBox.addEventListener("input", () => {
-  const words = searchBox.value.toLowerCase().split(/\s+/).filter(Boolean);
-  index.forEach(({ row, text }) => {
-    row.style.display = words.every(word => text.includes(word)) ? "" : "none";
+function score(item, word) {
+  if (item.names.includes(word)) return WEIGHTS.nameExact;
+  if (item.names.some(n => n.startsWith(word))) return WEIGHTS.nameStart;
+  if (item.names.some(n => n.includes(word))) return WEIGHTS.nameHas;
+  if (item.desc.includes(word)) return WEIGHTS.desc;
+  if (item.keywords.includes(word)) return WEIGHTS.keyword;
+  if (item.tags.includes(word)) return WEIGHTS.tag;
+  return 0;
+}
+
+// Only touch the page when a row actually changes
+function show(item, shown) {
+  if (item.shown === shown) return;
+  item.shown = shown;
+  item.row.style.display = shown ? "" : "none";
+}
+
+// Moves the rows in ONE operation per table, in the order given ("prepend" = to the top)
+function place(items, where) {
+  const batches = new Map();
+  items.forEach(item => {
+    if (!batches.has(item.parent)) batches.set(item.parent, document.createDocumentFragment());
+    batches.get(item.parent).append(item.row);
   });
+  batches.forEach((batch, parent) => parent[where](batch));
+}
+
+let reordered = false;
+
+function runSearch() {
+  const words = lower(searchBox.value).split(/\s+/).filter(Boolean);
+
+  if (!words.length) {                           // empty box: everything back, original order
+    index.forEach(item => show(item, true));
+    if (reordered) place(index, "append");       // index is already in the original order
+    reordered = false;
+    return;
+  }
+
+  // every word has to match somewhere; the scores of the words add up
+  const matches = index.filter(item => {
+    const scores = words.map(word => score(item, word));
+    item.total = scores.reduce((a, b) => a + b, 0);
+    const ok = scores.every(s => s > 0);
+    show(item, ok);
+    return ok;
+  });
+
+  matches.sort((a, b) => b.total - a.total || a.order - b.order);
+  place(matches.slice(0, SHOW_TOP), "prepend");
+  reordered = true;
+}
+
+let timer;
+searchBox.addEventListener("input", () => {
+  clearTimeout(timer);
+  timer = setTimeout(runSearch, DELAY_MS);
 });
